@@ -114,7 +114,7 @@ body {
 
 		<script src="game.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":1130240,"game.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":1130848,"game.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -218,6 +218,43 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<style>
+#lesson{position:fixed;inset:0;z-index:9999;background:#0e0b10;color:#fff1d8;display:grid;place-items:center;font:600 clamp(16px,3vmin,32px) system-ui;touch-action:manipulation}
+#lesson[hidden],#lesson button[hidden]{display:none}
+#lesson video{width:100%;height:100%;object-fit:contain;position:absolute}
+#lesson button,#lesson output{background:#150f18e8;border:1px solid #cda56e;color:inherit;font:inherit;padding:.5em 1.25em;position:absolute;border-radius:.45em}
+#lesson button{cursor:pointer}
+#skipIntro{top:5%;right:5%}
+#lesson output{bottom:9%;display:flex;align-items:center;gap:1em}
+#lesson b{color:#ffcf84;font-size:.85em}
+#lesson progress{position:absolute;width:100%;height:5px;bottom:0;accent-color:#ffce83}
+#lesson em{position:absolute;top:6%;left:5%;font:normal 1.15em Georgia;letter-spacing:.25em;text-shadow:0 2px 5px #000}
+</style>
+<div id="lesson" hidden>
+<video muted playsinline preload="metadata" src="tutorial.mp4"></video>
+<em>JHANSI</em><button id="skipIntro">Skip</button>
+<output><b></b><span></span></output>
+<button id="watchIntro" hidden>Watch</button><progress max="13.45" value="0"></progress>
+</div>
+<script>
+(()=>{
+const layer=document.querySelector('#lesson'), clip=layer.querySelector('video'), watch=layer.querySelector('#watchIntro');
+const steps=[[0,'Move','W','Drag ↑'],[2.45,'Inspect','E','Tap'],[3.65,'Look','Mouse','Swipe'],[5,'Block','Right click','Hold'],[7.45,'Attack','Left click','Tap'],[10,'Ride','E','Tap'],[11.1,'Jump','Space','Tap']];
+function cue(){
+const t=clip.currentTime;
+const row=steps.filter(s=>s[0]<=t).pop();
+layer.querySelector('b').textContent=row[matchMedia('(pointer:coarse)').matches?3:2];
+layer.querySelector('span').textContent=row[1];
+layer.querySelector('progress').value=t;
+}
+function close(){layer.hidden=true;clip.pause();document.querySelector('canvas').focus()}
+function run(){watch.hidden=true;clip.play().catch(()=>{watch.hidden=false})}
+window.playTutorial=()=>{if(clip.error)return;layer.hidden=false;clip.currentTime=0;cue();run()};
+clip.ontimeupdate=cue;clip.onended=close;clip.onerror=close;
+watch.onclick=run;layer.querySelector('#skipIntro').onclick=close;
+window.addEventListener('keydown',e=>{if(layer.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'||e.key==='Enter')close()},true);
+window.playTutorial();
+})();
+</script></body>
 </html>
 
