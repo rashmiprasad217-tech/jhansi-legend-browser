@@ -2,7 +2,7 @@
 <html lang="en">
 	<head><script>
 (()=>{
-const files={"game.wasm":"game.wasm?v=e4a43dbae286","game.pck":"game.pck?v=8d31e6e77e73"},pending=new Map();
+const files={"game.wasm":"game.wasm?v=e4a43dbae286","game.pck":"game.pck?v=3f70574a54b5"},pending=new Map();
 for(const [name,url] of Object.entries(files)){
 pending.set(name,fetch(url,{cache:"force-cache",priority:"high"}).catch(()=>null));
 }
@@ -128,7 +128,7 @@ body {
 
 		<script src="game.js?v=fast1"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":1141552,"game.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":1142560,"game.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
