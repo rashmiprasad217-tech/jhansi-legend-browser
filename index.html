@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
+	<head><script>
+(()=>{
+const files={"game.wasm":"game.wasm?v=e4a43dbae286","game.pck":"game.pck?v=dc824b831787"},pending=new Map();
+for(const [name,url] of Object.entries(files)){
+pending.set(name,fetch(url,{cache:"force-cache",priority:"high"}).catch(()=>null));
+}
+window.getGameFile=async file=>{
+const job=pending.get(file);
+if(!job)return fetch(files[file]||file);
+pending.delete(file);
+const r=await job;
+return r?.ok?r:fetch(files[file],{cache:"reload"});
+};
+})();
+</script>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Jhansi • The Legend of Lakshmibai</title>
@@ -108,11 +122,11 @@ body {
 
 		<div id="status">
 			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="game.png" alt="">
-			<progress id="status-progress"></progress>
+			<span id="percent" style="position:absolute;bottom:17%;font:16px system-ui">Loading…</span><progress id="status-progress"></progress>
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="game.js"></script>
+		<script src="game.js?v=fast1"></script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":1132944,"game.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
@@ -131,7 +145,7 @@ const engine = new Engine(GODOT_CONFIG);
 			return;
 		}
 		if (mode === 'hidden') {
-			statusOverlay.remove();
+			statusOverlay.remove();window.gameReady=true;window.dispatchEvent(new Event("game-ready"));
 			initializing = false;
 			return;
 		}
@@ -207,6 +221,7 @@ const engine = new Engine(GODOT_CONFIG);
 				if (current > 0 && total > 0) {
 					statusProgress.value = current;
 					statusProgress.max = total;
+document.getElementById("percent").textContent=current>=total?"Starting…":"Loading "+Math.floor(current*100/total)+"%";
 				} else {
 					statusProgress.removeAttribute('value');
 					statusProgress.removeAttribute('max');
@@ -231,7 +246,7 @@ const engine = new Engine(GODOT_CONFIG);
 #lesson em{position:absolute;top:6%;left:5%;font:normal 1.15em Georgia;letter-spacing:.25em;text-shadow:0 2px 5px #000}
 </style>
 <div id="lesson" hidden>
-<video muted playsinline preload="metadata" src="tutorial.mp4"></video>
+<video muted playsinline preload="none" src="lesson.mp4"></video>
 <em>JHANSI</em><button id="skipIntro">Skip</button>
 <output><b></b><span></span></output>
 <button id="watchIntro" hidden>Watch</button><progress max="13.45" value="0"></progress>
@@ -247,14 +262,20 @@ layer.querySelector('b').textContent=row[matchMedia('(pointer:coarse)').matches?
 layer.querySelector('span').textContent=row[1];
 layer.querySelector('progress').value=t;
 }
-function close(){layer.hidden=true;clip.pause();document.querySelector('canvas').focus()}
+function close(){try{localStorage.setItem("jhansiIntro","seen")}catch{};layer.hidden=true;clip.pause();document.querySelector('canvas').focus()}
 function run(){watch.hidden=true;clip.play().catch(()=>{watch.hidden=false})}
 window.playTutorial=()=>{if(clip.error)return;layer.hidden=false;clip.currentTime=0;cue();run()};
 clip.ontimeupdate=cue;clip.onended=close;clip.onerror=close;
 watch.onclick=run;layer.querySelector('#skipIntro').onclick=close;
 window.addEventListener('keydown',e=>{if(layer.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'||e.key==='Enter')close()},true);
+let first=true;
+try{first=!localStorage.getItem('jhansiIntro')}catch{}
+if(first && !navigator.connection?.saveData){
 window.playTutorial();
+const ready=()=>{if(!layer.hidden){document.querySelector('#skipIntro').textContent="Play";if(clip.readyState<2)close()}};
+if(window.gameReady)ready();else window.addEventListener('game-ready',ready,{once:true});
+}
 })();
-</script></body>
-</html>
+</script>
 
+</body></html>
