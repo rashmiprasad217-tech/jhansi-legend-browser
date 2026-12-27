@@ -2,7 +2,7 @@
 <html lang="en">
 	<head><script>
 (()=>{
-const files={"game.wasm":"game.wasm?v=e4a43dbae286","game.pck":"game.pck?v=54f7fb0dc197"},pending=new Map();
+const files={"game.wasm":"game.wasm?v=e4a43dbae286","game.pck":"game.pck?v=8b621d00349c"},pending=new Map();
 for(const [name,url] of Object.entries(files)){
 pending.set(name,fetch(url,{cache:"force-cache",priority:"high"}).catch(()=>null));
 }
@@ -128,7 +128,7 @@ body {
 
 		<script src="game.js?v=fast1"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":1145744,"game.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"ensureCrossOriginIsolationHeaders":true,"executable":"game","experimentalVK":false,"fileSizes":{"game.pck":1148128,"game.wasm":43699190},"focusCanvas":true,"gdextensionLibs":[]};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -247,14 +247,14 @@ document.getElementById("percent").textContent=current>=total?"Starting…":"Loa
 </style>
 <div id="lesson" hidden>
 <video muted playsinline preload="none" src="coins.mp4"></video>
-<em>JHANSI</em><button id="skipIntro">Skip</button>
+<em>5 MIN SURVIVAL</em><button id="skipIntro">Skip</button>
 <output><b></b><span></span></output>
 <button id="watchIntro" hidden>Watch</button><progress max="13.45" value="0"></progress>
 </div>
 <script>
 (()=>{
 const layer=document.querySelector('#lesson'), clip=layer.querySelector('video'), watch=layer.querySelector('#watchIntro');
-const steps=[[0,"Collect 5 coins","Hold W","Drag up"],[4.7,"Beat 2 guards","Left click","Tap Attack"]];
+const steps=[[0,"Collect 25 coins","Hold W","Drag up"],[4.7,"Beat 10 guards","Left click","Tap Attack"]];
 function cue(){
 const t=clip.currentTime;
 const row=steps.filter(s=>s[0]<=t).pop();
@@ -270,6 +270,7 @@ watch.onclick=run;layer.querySelector('#skipIntro').onclick=close;
 window.addEventListener('keydown',e=>{if(layer.hidden)return;e.stopImmediatePropagation();if(e.key==='Escape'||e.key==='Enter')close()},true);
 })();
 </script>
+
 
 
 </body></html>
